@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.3
+
+ - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
+
+
 ## v0.0.2
 
  - fix: page hangs when the chart is removed or hidden in dot style. the view box is 0, so the dot grid step became 0

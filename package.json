@@ -13,11 +13,16 @@
   "author": "zbryikt",
   "license": "MIT",
   "dependencies": {
-    "@plotdb/srcbuild": "^0.0.69",
+    "@plotdb/srcbuild": "^0.1.13",
     "fedep": "1.6.0",
     "livescript": "^1.6.0"
   },
   "devDependencies": {
-    "@makechart/viewer": "^0.0.8"
+    "@makechart/viewer": "^0.0.10"
+  },
+  "overrides": {
+    "@xlfont/choose": "^0.0.33",
+    "@xlfont/load": "^2.1.8",
+    "@plotdb/srcbuild": "$@plotdb/srcbuild"
   }
 }

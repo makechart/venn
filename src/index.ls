@@ -1,6 +1,6 @@
 module.exports =
   pkg:
-    name: 'venn', version: '0.0.1'
+    name: 'venn', version: '0.0.4'
     # lite: 不帶 d3 的 base. 補間用 chart.anim, 可以逐格錄影 ( 見 @plotdb/chart utils/anim )
     extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     dependencies: []
@@ -278,6 +278,29 @@ mod = ({context, t}) ->
     binding:
       sets: {key: \sets}
       size: {key: \size}
+  # 樣式預設集: 網站先把設定重設成預設值, 再深度合併 config. 所以只寫跟預設不同的部分
+  styles:
+    * id: \default, name: {en: "Default", "zh-TW": "預設"}, config: {}
+    # 等大的圓, 每個重疊區都畫得出來 ( 不依數值 )
+    * id: \venn, name: {en: "Classic Venn", "zh-TW": "經典文氏圖"}
+      config: layout: \venn
+    # 濃的填色, 不畫外框
+    * id: \solid, name: {en: "Solid", "zh-TW": "實心"}
+      config: circle: {opacity: 0.55, stroke: 0}
+    # 幾乎透明, 只看外框
+    * id: \outline, name: {en: "Outline", "zh-TW": "線框"}
+      config: circle: {opacity: 0.04, stroke: 3}
+    # 數量後面加上佔全體的比例, 不寫區域名稱
+    * id: \share, name: {en: "With shares", "zh-TW": "顯示比例"}
+      config:
+        label: {value: {percent: true}, region: {enabled: false}}
+    # 由小人組成的圓, 每人代表固定的數量
+    * id: \people, name: {en: "People", "zh-TW": "人形點陣"}
+      config:
+        style: \dot
+        dot: {shape: \person, size: 0.9}
+        # 點陣上字越少越好讀, 只留數量
+        label: {region: {enabled: false}}
   config: {
     legend: {} <<< chart.utils.config.preset.legend
     tip: JSON.parse(JSON.stringify chart.utils.config.preset.tip)

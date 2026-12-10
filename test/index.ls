@@ -128,3 +128,15 @@ tabinfo-ok = (c) ->
 cases.push {name: "tabinfo", data: \two, steps: [tabinfo-ok]}
 
 mctest.suite {data, cases, size: [520, 340]}
+
+# 樣式預設集 ( mod.styles ): 直接拿 mod 裡的 config 套, 跟網站一樣只合併部分設定.
+# 點陣的閒置動態跟時間有關, 測試時關掉才比得了快照
+style = (id) -> (c) ->
+  c.config c.mod.styles.find(-> it.id == id).config
+  if id == \people => c.config {dot: {motion: \none}}
+  c.parse!; c.bind!; c.resize!; c.render!
+mctest.suite {
+  data, size: [520, 340]
+  cases: <[default venn solid outline share people]>.map (id) ->
+    name: "style-#id", data: \three, steps: [style(id)]
+}

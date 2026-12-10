@@ -1,5 +1,11 @@
 # Change Logs
 
+## v0.0.4
+
+ - add style presets ( `mod.styles` ): default, venn ( 經典文氏圖 ), solid ( 實心 ), outline ( 線框 ), share ( 顯示比例 ), people ( 人形點陣 )
+ - sync `pkg.version` in the module with `package.json`
+
+
 ## v0.0.3
 
  - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
